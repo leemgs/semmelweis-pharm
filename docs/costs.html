@@ -2,10 +2,10 @@
 <html lang="ko" class="locked">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#174e3b"><meta name="robots" content="noindex,nofollow"><meta property="og:title" content="유학비용 | Semmelweis Pharm Guide"><meta property="og:description" content="세멜바이즈 약학대학 5년 유학비용 및 현금 확보 계획 계산기"><meta property="og:type" content="website">
   <meta name="description" content="세멜바이즈 약학대학 5년 유학비용 및 현금 확보 계획 계산기">
   <title>유학비용 | Semmelweis Pharm Guide</title>
-  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/styles.css?v=20261219-1">
 </head>
 <body>
   <div class="auth-overlay">
@@ -46,7 +46,11 @@
             <div class="cost-field"><label for="monthlyMax">월 생활비 최대</label><div><input id="monthlyMax" name="monthlyMax" type="number" min="0" step="10000" value="2500000">원</div></div>
             <div class="cost-field"><label for="initialSetup">초기 정착비</label><div><input id="initialSetup" name="initialSetup" type="number" min="0" step="10000" value="5000000">원</div></div>
           </form>
-          <button id="reset-costs" class="btn secondary" type="button">기본값으로 초기화</button>
+          <div class="cost-actions">
+            <button id="reset-costs" class="btn secondary" type="button">기본값으로 초기화</button>
+            <button id="export-costs" class="btn secondary" type="button">⬇ 현재 계산 CSV로 내보내기</button>
+          </div>
+          <p id="cost-saved" class="source-note" aria-live="polite"></p>
           <div class="cost-summary" aria-live="polite">
             <div class="cost-stat"><span>5년 최소 예상</span><strong id="total-min">–</strong></div>
             <div class="cost-stat"><span>5년 최대 예상</span><strong id="total-max">–</strong></div>
@@ -63,6 +67,6 @@
     </div>
   </main>
   <footer class="site-footer"><div class="container footer-grid"><div><strong>SEMMELWEIS PHARM GUIDE</strong><p>세멜바이즈 약학대학 유학생을 위한 비공식 한국어 가이드</p></div><div><div class="footer-links" data-nav></div><p>© <span data-year></span> · 최종 결정 전 대학 공식 공지를 확인하세요.</p></div></div></footer>
-  <script src="assets/site.js"></script><script src="assets/costs.js"></script>
+  <script src="assets/site.js?v=20261219-1"></script><script src="assets/costs.js?v=20261219-1"></script>
 </body>
 </html>

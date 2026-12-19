@@ -16,6 +16,14 @@
 | `docs/life.html` | 현지 생활 — 주거, 체류, 건강, 예산 |
 | `docs/costs.html` | 비용 안내 및 계산기 (`docs/assets/costs.js`) |
 | `docs/resources.html` | 참고 자료 모음 |
+| `docs/404.html` | 사용자 정의 404 페이지 (절대 경로 기반) |
+
+## 편의 기능
+
+- **체크리스트 진행률** — 각 페이지의 `ul.checklist` 항목을 클릭(또는 Enter/Space)하면 완료 표시가 되고 목록 위에 `체크한 항목 n / m` 진행률이 표시됩니다. 상태는 브라우저 `localStorage`(`su-guide-checks-v1`)에 저장됩니다.
+- **비용 계산기 입력값 유지** — `docs/assets/costs.js`가 입력값을 `localStorage`(`su-guide-cost-inputs-v1`)에 저장해 다시 열어도 그대로 복원하고, 최소/최대 역전·빈 값 같은 잘못된 입력을 보정합니다.
+- **비용 계산 CSV 내보내기** — 현재 조건의 5년 요약·학년별·학기별·월별 계산 결과를 `semmelweis-5year-costs.csv`로 내려받습니다.
+- **검색 노출 방지** — 모든 페이지에 `noindex,nofollow` 메타와 `docs/robots.txt`(`Disallow: /`)를 두었습니다.
 
 ## 접근 제한
 
