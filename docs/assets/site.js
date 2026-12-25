@@ -25,6 +25,11 @@ const ACCESS_URL = (() => {
   return 'config/access.json';
 })();
 
+/* leemgs.github.io 공통 허용 키(localStorage): 한 번 입력하면 같은 origin 의 다른 프로젝트도 열린다.
+ * 값은 일치한 digest 라서 access.json 에서 digest 가 빠지면 허용이 자동 무효화된다. */
+const SHARED_KEY = 'leemgs_pages_access_v1';
+const LEGACY_KEY = 'su-guide-access';
+
 function storageGet(store, key) {
   try { return store.getItem(key); } catch { return null; }
 }
@@ -73,18 +78,32 @@ async function digest(value) {
   return [...new Uint8Array(hash)].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
+async function loadDigests() {
+  const config = await fetch(ACCESS_URL, { cache: 'no-store' }).then((r) => {
+    if (!r.ok) throw Error();
+    return r.json();
+  });
+  return (config.digests || (config.digest ? [config.digest] : [])).map((d) => String(d).toLowerCase());
+}
+
+function sharedGrant() {
+  const v = storageGet(localStorage, SHARED_KEY);
+  if (v) return String(v).toLowerCase();
+  const s = storageGet(sessionStorage, SHARED_KEY); // localStorage 막힌 환경 폴백
+  return s ? String(s).toLowerCase() : '';
+}
+
 async function unlock(event) {
   event.preventDefault();
   const input = document.querySelector('#access-code');
   const error = document.querySelector('.auth-error');
   try {
-    const config = await fetch(ACCESS_URL, { cache: 'no-store' }).then((r) => {
-      if (!r.ok) throw Error();
-      return r.json();
-    });
-    const digests = config.digests || (config.digest ? [config.digest] : []);
-    if (digests.includes(await digest(input.value.trim()))) {
-      storageSet(sessionStorage, 'su-guide-access', 'granted');
+    const digests = await loadDigests();
+    const typed = await digest(input.value.trim());
+    if (digests.includes(typed)) {
+      storageSet(localStorage, SHARED_KEY, typed);
+      storageSet(sessionStorage, SHARED_KEY, typed);
+      storageSet(sessionStorage, LEGACY_KEY, 'granted');
       document.querySelector('.auth-overlay').hidden = true;
       document.documentElement.classList.remove('locked');
       input.value = '';
@@ -101,14 +120,23 @@ async function unlock(event) {
 function initAuth() {
   const overlay = document.querySelector('.auth-overlay');
   if (!overlay) return;
-  if (storageGet(sessionStorage, 'su-guide-access') === 'granted') {
-    overlay.hidden = true;
-    document.documentElement.classList.remove('locked');
-  } else {
-    document.querySelector('#access-code').focus();
-  }
   const form = document.querySelector('#auth-form');
   if (form) form.addEventListener('submit', unlock);
+  const saved = sharedGrant();
+  if (!saved) {
+    document.querySelector('#access-code').focus();
+    return;
+  }
+  loadDigests().then((digests) => {
+    if (digests.includes(saved)) {
+      overlay.hidden = true;
+      document.documentElement.classList.remove('locked');
+    } else {
+      document.querySelector('#access-code').focus();
+    }
+  }).catch(() => {
+    document.querySelector('#access-code').focus();
+  });
 }
 
 /* ── 체크리스트: 항목을 눌러 완료 표시(브라우저에 저장)하고 진행률 표시 ── */
