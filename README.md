@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="semmelweis-pharm logo" width="100%">
+</p>
+
 # Semmelweis Pharm Guide
 
 세멜바이즈 대학교(Semmelweis University) 약학대학 입학부터 졸업까지의 과정을 정리한 비공식 한국어 가이드 웹사이트입니다.
