@@ -3,12 +3,13 @@ name: Build and Deploy Pages
 # docs/config/access.json is regenerated at build time from repository
 # Actions variables (Settings → Secrets and variables → Actions → Variables),
 # so the access code(s) can be rotated without editing a file or committing
-# a new SHA-256 hash by hand. If a variable is not set, the workflow falls
-# back to the defaults committed in the repo.
+# a new SHA-256 hash by hand. Plaintext codes are never stored in the repo:
+# if neither variable is set, the committed docs/config/access.json is used
+# as is.
 #
 # Variables used (optional):
-#   ACCESS_CODE_1 - first valid access code (default: ***REMOVED***)
-#   ACCESS_CODE_2 - second valid access code (default: ***REMOVED***)
+#   ACCESS_CODE_1 - first valid access code
+#   ACCESS_CODE_2 - second valid access code
 
 on:
   push:
@@ -39,12 +40,15 @@ jobs:
           node -e '
             const crypto = require("crypto");
             const fs = require("fs");
-            const code1 = process.env.ACCESS_CODE_1 || "***REMOVED***";
-            const code2 = process.env.ACCESS_CODE_2 || "***REMOVED***";
+            const codes = [process.env.ACCESS_CODE_1, process.env.ACCESS_CODE_2].filter(Boolean);
+            if (codes.length === 0) {
+              console.log("ACCESS_CODE_1/ACCESS_CODE_2 not set; keeping the committed docs/config/access.json.");
+              process.exit(0);
+            }
             const hash = (v) => crypto.createHash("sha256").update(v).digest("hex");
             const config = {
               algorithm: "SHA-256",
-              digests: [hash(code1), hash(code2)],
+              digests: codes.map(hash),
               version: Date.now(),
             };
             fs.writeFileSync("docs/config/access.json", JSON.stringify(config, null, 2) + "\n");

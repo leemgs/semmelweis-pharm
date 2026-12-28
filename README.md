@@ -60,7 +60,7 @@
 
 - 저장소 **Settings → Secrets and variables → Actions → Variables**에서
   `ACCESS_CODE_1`, `ACCESS_CODE_2` 변수를 설정하면 해당 값으로 해시가 생성됩니다.
-- 변수를 설정하지 않으면 워크플로우에 들어 있는 기본 코드로 생성됩니다.
+- 변수를 설정하지 않으면 저장소에 커밋된 `docs/config/access.json`(해시만 들어 있음)을 그대로 사용합니다. 평문 코드는 저장소 어디에도 두지 않습니다.
 - 즉, 코드를 바꾸고 싶으면 파일을 직접 수정할 필요 없이 저장소 Variables 값만 바꾸고
   `main`에 푸시(또는 워크플로우 수동 실행)하면 됩니다.
 - GitHub Pages 배포 소스를 **Settings → Pages → Build and deployment → Source: GitHub Actions**로
