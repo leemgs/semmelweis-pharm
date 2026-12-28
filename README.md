@@ -37,8 +37,9 @@
 
 - 구현: `docs/assets/site.js`의 `initAuth()` / `unlock()`
 - 설정: `docs/config/access.json`에 접속 코드의 **SHA-256 해시**만 저장 (평문 비밀번호는 저장하지 않음)
-- 동작: 입력한 코드를 브라우저에서 SHA-256으로 해시한 뒤 `access.json`의 `digests` 값(배열)에 포함되어 있으면 일치로 간주하고 `sessionStorage`에 접근 허용 상태를 기록
-- 기본 접속 코드는 2개입니다: `***REMOVED***`, `***REMOVED***` (둘 다 유효)
+- 동작: 입력한 코드를 브라우저에서 SHA-256으로 해시한 뒤 `access.json`의 `digests` 배열(단일 `digest` 필드도 허용)에 포함되어 있으면 일치로 간주하고, 일치한 digest를 공통 키 `leemgs_pages_access_v1`(localStorage, 막힌 환경에서는 sessionStorage)에 기록합니다. leemgs.github.io의 다른 프로젝트 사이트와 같은 origin이라 한 번 입력하면 다시 입력하지 않아도 되며, `access.json`에서 해당 digest가 빠지면 허용이 자동으로 무효화됩니다.
+- 설정 파일 경로는 `site.js` 위치 기준으로 계산하므로 `404.html` 같은 하위 경로에서도 동작합니다.
+- 접속 코드는 2개를 둘 수 있으며(둘 다 유효), 초대받은 분께 따로 전달합니다.
 
 > ⚠️ 정적 사이트의 간단한 접근 제한이며, 민감정보 보호 목적이 아닙니다. 해시가 클라이언트에 노출되므로 진짜 보안 경계로 사용하지 마세요.
 
@@ -49,8 +50,8 @@
    ```bash
    node -e "const c=require('crypto');console.log(c.createHash('sha256').update('새코드').digest('hex'))"
    ```
-3. `docs/config/access.json`의 `digest` 값을 교체하고 `version`을 올립니다.
-   - 현재 스키마는 `digests` 배열에 여러 개의 해시를 담을 수 있습니다(지금은 2개).
+3. `docs/config/access.json`의 `digests` 배열 값을 교체하고 `version`을 올립니다.
+   - 다만 GitHub Actions로 배포하면 이 파일은 빌드 때 다시 생성되므로(아래), 보통은 저장소 Variables만 바꾸면 됩니다.
 
 ### 빌드 시 자동 생성 (GitHub Actions)
 
@@ -59,11 +60,39 @@
 
 - 저장소 **Settings → Secrets and variables → Actions → Variables**에서
   `ACCESS_CODE_1`, `ACCESS_CODE_2` 변수를 설정하면 해당 값으로 해시가 생성됩니다.
-- 변수를 설정하지 않으면 기본값(`***REMOVED***`, `***REMOVED***`)으로 생성됩니다.
+- 변수를 설정하지 않으면 워크플로우에 들어 있는 기본 코드로 생성됩니다.
 - 즉, 코드를 바꾸고 싶으면 파일을 직접 수정할 필요 없이 저장소 Variables 값만 바꾸고
   `main`에 푸시(또는 워크플로우 수동 실행)하면 됩니다.
 - GitHub Pages 배포 소스를 **Settings → Pages → Build and deployment → Source: GitHub Actions**로
   설정해야 이 워크플로우가 배포를 담당합니다.
+
+## 디렉터리 구조
+
+```
+docs/
+├── *.html                 페이지 (위 표 참고)
+├── assets/
+│   ├── site.js            내비게이션·푸터 렌더링, 접속 코드 게이트, 체크리스트 진행률, 모바일 메뉴
+│   ├── costs.js           5년 유학비용 계산기 (costs.html 전용)
+│   ├── styles.css         공통 스타일
+│   └── favicon.svg, semmelweis-emblem.png
+├── config/access.json     접속 코드 SHA-256 해시 (배포 시 재생성)
+└── robots.txt             Disallow: /
+.github/workflows/deploy-pages.yml   access.json 생성 후 docs/ 를 GitHub Pages로 배포
+```
+
+## 로컬 미리보기 / 점검
+
+빌드 과정이나 패키지 의존성이 없는 정적 사이트입니다.
+
+```bash
+cd docs
+python3 -m http.server 8000   # http://localhost:8000/ 접속
+```
+
+- 접속 코드 게이트는 `crypto.subtle`을 쓰므로 https 또는 localhost에서만 동작합니다.
+- `404.html`은 `/semmelweis-pharm/…` 절대 경로를 쓰므로 GitHub Pages 배포 주소에서만 정상 표시됩니다.
+- 별도 테스트는 없으며, 스크립트 문법은 `node --check docs/assets/site.js && node --check docs/assets/costs.js` 로 확인할 수 있습니다.
 
 ## 주의사항
 
