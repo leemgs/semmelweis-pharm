@@ -146,9 +146,15 @@ function initChecklists() {
   const lists = document.querySelectorAll('ul.checklist');
   if (!lists.length) return;
   const page = currentPage();
+  const isRecord = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
   let store = {};
-  try { store = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}') || {}; } catch { store = {}; }
-  const pageState = store[page] || (store[page] = {});
+  try {
+    const saved = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}');
+    if (isRecord(saved)) store = saved;
+  } catch { /* 손상된 저장 데이터는 빈 체크리스트로 복구 */ }
+  const pageState = Object.prototype.hasOwnProperty.call(store, page) && isRecord(store[page])
+    ? store[page] : {};
+  Object.defineProperty(store, page, { value: pageState, enumerable: true, writable: true, configurable: true });
 
   lists.forEach((list, listIndex) => {
     const items = [...list.querySelectorAll(':scope > li')];
@@ -171,7 +177,7 @@ function initChecklists() {
       li.classList.add('check-item');
       li.setAttribute('role', 'checkbox');
       li.setAttribute('tabindex', '0');
-      if (pageState[id]) li.classList.add('done');
+      if (pageState[id] === true) li.classList.add('done');
       li.setAttribute('aria-checked', li.classList.contains('done') ? 'true' : 'false');
       const toggle = () => {
         const on = li.classList.toggle('done');

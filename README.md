@@ -92,7 +92,7 @@ python3 -m http.server 8000   # http://localhost:8000/ 접속
 
 - 접속 코드 게이트는 `crypto.subtle`을 쓰므로 https 또는 localhost에서만 동작합니다.
 - `404.html`은 `/semmelweis-pharm/…` 절대 경로를 쓰므로 GitHub Pages 배포 주소에서만 정상 표시됩니다.
-- 별도 테스트는 없으며, 스크립트 문법은 `node --check docs/assets/site.js && node --check docs/assets/costs.js` 로 확인할 수 있습니다.
+- 체크리스트 저장 데이터 복구는 `node --test tests/checklists.test.js` 로 검증하며, 스크립트 문법은 `node --check docs/assets/site.js && node --check docs/assets/costs.js` 로 확인할 수 있습니다.
 
 ## 주의사항
 
