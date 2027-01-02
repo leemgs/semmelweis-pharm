@@ -61,7 +61,7 @@
           <p id="calculated-at" class="source-note"></p>
         </section>
         <nav class="table-tabs" aria-label="비용표 바로가기"><a href="#yearly">학년·연도별</a><a href="#semester">학기별</a><a href="#monthly">월별 60개월</a></nav>
-        <section id="yearly" class="article-section"><h2>학년·연도별 자금 계획</h2><div class="table-wrap"><table><thead><tr><th>학년</th><th>학년도</th><th>연 등록금</th><th>재료비</th><th>12개월 생활비</th><th>초기 정착</th><th>연간 합계</th></tr></thead><tbody id="yearly-body"></tbody></table></div></section>
+        <section id="yearly" class="article-section"><h2>학년·연도별 자금 계획</h2><figure class="evidence-panel" id="annual-cost-viz"><figcaption>연간 자금 최소–최대 범위 (만원)</figcaption><p class="evidence-source">근거 · 바로 아래 연간 합계 표. 현재 입력 환율·물가·생활비 가정에 따른 계획 범위이며 실제 지출은 아닙니다.</p><div id="annual-cost-bars" aria-label="연간 자금 계획 범위"></div></figure><div class="table-wrap"><table><thead><tr><th>학년</th><th>학년도</th><th>연 등록금</th><th>재료비</th><th>12개월 생활비</th><th>초기 정착</th><th>연간 합계</th></tr></thead><tbody id="yearly-body"></tbody></table></div></section>
         <section id="semester" class="article-section"><h2>학기별 확보 목표</h2><p>각 학기는 현금흐름 계획을 위해 6개월로 나눴습니다. 등록금은 학기 시작 전 납부 시점을 고려해 별도 확보하세요.</p><div class="table-wrap"><table><thead><tr><th>학기</th><th>학년도</th><th>등록금</th><th>재료비</th><th>6개월 생활비</th><th>학기 합계</th></tr></thead><tbody id="semester-body"></tbody></table></div></section>
         <section id="monthly" class="article-section"><h2>월별 60개월 생활자금</h2><p>학비·재료비·초기 정착비를 제외한 <strong>기본 생활비</strong> 표입니다. 개인 용돈과 여행·쇼핑 같은 선택 지출은 포함하지 않았습니다. 매월 실제 지출을 기록하고 다음 학기 예상치를 조정하세요.</p><div class="table-wrap"><table><thead><tr><th>학년</th><th>학년도</th><th>월</th><th>계획 학기</th><th>월 생활비 범위</th></tr></thead><tbody id="monthly-body"></tbody></table></div></section>
         <section id="actual" class="article-section">
@@ -84,6 +84,6 @@
     </div>
   </main>
   <footer class="site-footer"><div class="container footer-grid"><div><strong>SEMMELWEIS PHARM GUIDE</strong><p>세멜바이즈 약학대학 유학생을 위한 비공식 한국어 가이드</p></div><div><div class="footer-links" data-nav></div><p>© <span data-year></span> · 최종 결정 전 대학 공식 공지를 확인하세요.</p></div></div></footer>
-  <script src="assets/site.js?v=20261225-2"></script><script src="assets/costs.js?v=20261225-1"></script>
+  <script src="assets/site.js?v=20261225-2"></script><script src="assets/costs.js?v=20261225-1"></script><script defer src="assets/cost-viz.js"></script>
 </body>
 </html>

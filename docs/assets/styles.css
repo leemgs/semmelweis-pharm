@@ -15,3 +15,12 @@
 .checklist li.check-item.done{color:var(--muted)}
 .checklist li.check-item.done:before{content:'✓';color:var(--green)}
 @media print{.auth-overlay{display:none!important}.site-header{position:static}.cost-actions{display:none}}
+
+/* Evidence panels for actual table values and parallel choices. */
+.evidence-panel{margin:16px 0;padding:16px;background:var(--paper);border:1px solid var(--line);border-radius:16px;min-width:0;color:var(--ink)}
+.evidence-panel figcaption{font-size:1rem;font-weight:800;line-height:1.5;margin:0 0 12px;color:var(--green)}
+.evidence-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}.evidence-grid>div{min-width:0;border:1px solid var(--line);border-top:3px solid var(--green);background:var(--cream);border-radius:10px;padding:11px}.evidence-grid strong{display:block;font-weight:800;line-height:1.4;margin-bottom:4px}.evidence-grid span{display:block;color:var(--muted);font-size:.84rem;line-height:1.5}
+.evidence-stack{display:flex;height:21px;overflow:hidden;border-radius:5px;margin:10px 0;outline:1px solid var(--line)}.evidence-stack .ev-a{background:var(--green)}.evidence-stack .ev-b{background:#638e77}.evidence-stack .ev-c{background:var(--coral)}
+.evidence-bar,.evidence-range{display:grid;grid-template-columns:minmax(55px,23%) minmax(40px,1fr) minmax(60px,auto);align-items:center;gap:9px;margin:9px 0;font-size:.84rem;overflow-wrap:anywhere}.evidence-bar strong,.evidence-range strong{text-align:right;font-variant-numeric:tabular-nums}.evidence-bar>span,.evidence-range-track{position:relative;display:block;background:var(--mint);height:15px;border-radius:4px;overflow:hidden}.evidence-bar i,.evidence-range-track i{display:block;height:100%;background:var(--green);border-radius:3px}.evidence-range-track i{position:absolute;top:0;left:0}.evidence-range-track .evidence-uncertainty{background:#638e77;border-radius:0 3px 3px 0}
+.evidence-source{font-size:.78rem;line-height:1.6;color:var(--muted);border-top:1px dashed var(--line);padding-top:9px;margin:12px 0 0}.evidence-panel .evidence-source:first-of-type{margin-bottom:10px}.doc-viz li strong a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:480px){.evidence-panel{padding:12px}.evidence-range,.evidence-bar{grid-template-columns:minmax(45px,1fr) minmax(40px,1.2fr) minmax(55px,auto);gap:5px}}
