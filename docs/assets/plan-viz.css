@@ -1,0 +1,38 @@
+/* Timeline / step visuals (study calendar, admission deadlines, thesis plan). Dates come from each page's own tables and text. */
+.plan-viz .plan-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.plan-viz .sched-svg{display:block;width:100%;min-width:560px;height:auto}
+.sched-svg text{font-family:'DM Sans','Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;fill:#334155}
+.sched-svg .sg-m{font-size:11px}.sched-svg .sg-row{font-size:13px;font-weight:700;fill:#172b4d}.sched-svg .sg-ml{font-size:11px;fill:#9a3412}.sched-svg .sg-lg{font-size:12px}
+.sched-svg .sg-grid{stroke:#cbd5e1;stroke-width:1}.sched-svg .sg-mark{stroke:#c2410c;stroke-width:1.4;stroke-dasharray:3 3}
+.sched-svg .sg-cls{fill:#174e3b}.sched-svg .sg-exm{fill:#e76e52}.sched-svg .sg-reg{fill:#2563eb}.sched-svg .sg-brk{fill:#94a3b8}.sched-svg .sg-prc{fill:#0d9488}.sched-svg .sg-fin{fill:#7c3aed}
+.plan-viz ul.plan-kpis{list-style:none;padding:0;margin:.9rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.plan-viz ul.plan-kpis li{border:1px solid #94a3b8;border-radius:10px;padding:10px;background:#fff;list-style:none;margin:0}
+.plan-viz ul.plan-kpis b{display:block;font-size:1.35rem;line-height:1.2;color:#115e59}
+.plan-viz ul.plan-kpis span{font-size:.8rem;line-height:1.45;display:block}
+.plan-viz ol.plan-flow{counter-reset:pf}
+.plan-viz ol.plan-flow li{padding-top:14px}
+.plan-viz ol.plan-flow li:not(:last-child)::after{content:'→';position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-weight:800;color:#0f766e;background:inherit;z-index:1}
+.plan-viz .plan-when{display:inline-block;font-size:.74rem;font-weight:800;border:1px solid #0f766e;color:#0f766e;border-radius:99px;padding:.05rem .5rem;margin-bottom:.35rem}
+.plan-viz .plan-when.plan-hot{background:#e76e52;border-color:#e76e52;color:#fff}
+.plan-viz .plan-back li:last-child{border-top-color:#e76e52}
+.plan-viz .plan-backnote{font-size:.82rem!important;margin-top:.7rem!important;font-weight:600}
+@media(max-width:550px){.plan-viz ol.plan-flow li::after{display:none}}
+@media(prefers-color-scheme:dark){
+ .sched-svg text{fill:#e2e8f0}.sched-svg .sg-row{fill:#f1f5f9}.sched-svg .sg-ml{fill:#fdba74}.sched-svg .sg-grid{stroke:#475569}.sched-svg .sg-mark{stroke:#fb923c}
+ .sched-svg .sg-cls{fill:#34d399}.sched-svg .sg-exm{fill:#fb923c}.sched-svg .sg-reg{fill:#60a5fa}.sched-svg .sg-brk{fill:#64748b}.sched-svg .sg-prc{fill:#2dd4bf}.sched-svg .sg-fin{fill:#a78bfa}
+ .plan-viz ul.plan-kpis li{background:#273449;border-color:#64748b}.plan-viz ul.plan-kpis b{color:#99f6e4}
+ .plan-viz .plan-when{border-color:#5eead4;color:#99f6e4}.plan-viz ol.plan-flow li::after{color:#5eead4}
+}
+.plan-viz ul.fee-bars{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.plan-viz ul.fee-bars li{display:grid;grid-template-columns:3.6rem minmax(0,1fr) 6.6rem;align-items:center;gap:8px;list-style:none;margin:0;padding:0;border:0;background:none;border-radius:0}
+.plan-viz ul.fee-bars li b{font-size:.88rem}
+.plan-viz ul.fee-bars li strong{display:block;text-align:right;font-variant-numeric:tabular-nums;font-size:.86rem}
+.plan-viz .fee-track{display:flex;height:18px;border-radius:5px;overflow:hidden;background:#e2e8f0}
+.plan-viz .fee-track i{display:block;height:100%}
+.plan-viz .fee-tu,.plan-viz .fee-legend .fee-tu::before{background:#174e3b}
+.plan-viz .fee-mat,.plan-viz .fee-legend .fee-mat::before{background:#e76e52}
+.plan-viz .fee-one,.plan-viz .fee-legend .fee-one::before{background:#2563eb}
+.plan-viz .fee-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem!important}
+.plan-viz .fee-legend span{background:none!important}
+.plan-viz .fee-legend span::before{content:'';display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+@media(prefers-color-scheme:dark){.plan-viz .fee-track{background:#334155}.plan-viz .fee-tu,.plan-viz .fee-legend .fee-tu::before{background:#34d399}.plan-viz .fee-mat,.plan-viz .fee-legend .fee-mat::before{background:#fb923c}.plan-viz .fee-one,.plan-viz .fee-legend .fee-one::before{background:#60a5fa}}
